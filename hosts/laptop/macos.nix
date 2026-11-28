@@ -37,6 +37,7 @@ in
       "/Applications/1Password.app"
       "/Applications/Vorssaint.app"
       "/Applications/TailmuxBar.app"
+      "/Applications/FUTO Backups.app"
     ];
   };
 

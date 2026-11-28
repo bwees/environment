@@ -17,6 +17,26 @@
         "type": "github"
       }
     },
+    "config-merges": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795899954,
+        "narHash": "sha256-hwMSYfMvlW0SdXzguuQHuqpTAferjojcD53XVufN1Es=",
+        "owner": "bwees",
+        "repo": "nix-config-merges",
+        "rev": "2ef976f1bf7f3ffe0b9818a750171927ad6b823e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "bwees",
+        "repo": "nix-config-merges",
+        "type": "github"
+      }
+    },
     "darwin-custom-icons": {
       "locked": {
         "lastModified": 1719071371,
@@ -120,6 +140,7 @@
     },
     "root": {
       "inputs": {
+        "config-merges": "config-merges",
         "darwin-custom-icons": "darwin-custom-icons",
         "darwin-login-items": "darwin-login-items",
         "mattpocock-skills": "mattpocock-skills",

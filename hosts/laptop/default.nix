@@ -8,5 +8,6 @@
     ./vscode.nix
     ./kube.nix
     ./kiri.nix
+    ./futo-backups.nix
   ];
 }

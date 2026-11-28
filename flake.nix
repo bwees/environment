@@ -10,6 +10,10 @@
 
     darwin-custom-icons.url = "github:ryanccn/nix-darwin-custom-icons";
     darwin-login-items.url = "github:uncenter/nix-darwin-login-items";
+    config-merges = {
+      url = "github:bwees/nix-config-merges";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     mattpocock-skills = {
       url = "github:mattpocock/skills";
