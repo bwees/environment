@@ -22,6 +22,7 @@
     starship.enable = true;
     t3.enable = true;
     tailmux.enable = true;
+    vorssaint.enable = true;
     vscode.enable = true;
     zsh.enable = true;
   };
