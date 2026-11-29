@@ -3,11 +3,26 @@
   imports = [
     ./macos.nix
     ./packages.nix
-    ./dotfiles.nix
-    ./skills.nix
-    ./vscode.nix
-    ./kube.nix
-    ./kiri.nix
-    ./futo-backups.nix
   ];
+
+  apps = {
+    aldente.enable = true;
+    claude.enable = true;
+    futoBackups.enable = true;
+    ghostty.enable = true;
+    git.enable = true;
+    kiri.enable = true;
+    kube.enable = true;
+    mise.enable = true;
+    notion.enable = true;
+    onePassword.enable = true;
+    skills.enable = true;
+    spotify.enable = true;
+    ssh.enable = true;
+    starship.enable = true;
+    t3.enable = true;
+    tailmux.enable = true;
+    vscode.enable = true;
+    zsh.enable = true;
+  };
 }

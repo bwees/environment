@@ -7,7 +7,7 @@
 
 let
   user = config.system.primaryUser;
-  vscodeDotfiles = ../../dotfiles/vscode;
+  vscodeDotfiles = ./.;
   userDir = "Library/Application Support/Code/User";
   codeCli = "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code";
 
@@ -95,18 +95,22 @@ let
   '';
 in
 {
-  dotfiles.links = {
-    "${userDir}/settings.json" = "vscode/settings.json";
-  }
-  // lib.listToAttrs (
-    map (
-      name:
-      lib.nameValuePair "${userDir}/profiles/${name}/settings.json" "vscode/profiles/${name}/settings.json"
-    ) profiles
-  );
+  options.apps.vscode.enable = lib.mkEnableOption "VS Code settings, profiles and extensions";
 
-  system.activationScripts.postActivation.text = ''
-    echo "installing VS Code extensions..."
-    su -l ${user} -c ${syncVscode} || echo "warning: VS Code extension install failed"
-  '';
+  config = lib.mkIf config.apps.vscode.enable {
+    dotfiles.links = {
+      "${userDir}/settings.json" = "vscode/settings.json";
+    }
+    // lib.listToAttrs (
+      map (
+        name:
+        lib.nameValuePair "${userDir}/profiles/${name}/settings.json" "vscode/profiles/${name}/settings.json"
+      ) profiles
+    );
+
+    system.activationScripts.postActivation.text = ''
+      echo "installing VS Code extensions..."
+      su -l ${user} -c ${syncVscode} || echo "warning: VS Code extension install failed"
+    '';
+  };
 }

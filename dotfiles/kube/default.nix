@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   ...
@@ -30,5 +31,10 @@ let
   };
 in
 {
-  environment.systemPackages = [ kubeOpCred ];
+  options.apps.kube.enable = lib.mkEnableOption "kube clusters and 1Password credentials";
+
+  config = lib.mkIf config.apps.kube.enable {
+    dotfiles.links.".kube/clusters.yaml" = "kube/clusters.yaml";
+    environment.systemPackages = [ kubeOpCred ];
+  };
 }

@@ -58,7 +58,7 @@
       # obs ndi plugin
       "distroav"
       "libndi"
-      "ndi-tools"      
+      "ndi-tools"
     ];
 
     masApps = {
@@ -159,9 +159,4 @@
   ];
 
   # see dotfiles/mise/config.toml for mise packages
-
-  imports = [
-    # Icon modifications
-    ../../lib/icons
-  ];
 }

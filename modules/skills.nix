@@ -2,18 +2,25 @@
 
 let
   cfg = config.skills;
-  customDir = ../dotfiles/skills;
 
-  customNames = lib.attrNames (lib.filterAttrs (_: type: type == "directory") (builtins.readDir customDir));
-  custom = lib.genAttrs customNames (name: "skills/${name}");
-  external = lib.listToAttrs (map (path: lib.nameValuePair (builtins.unsafeDiscardStringContext (baseNameOf path)) path) cfg.external);
+  external = lib.listToAttrs (
+    map (
+      path: lib.nameValuePair (builtins.unsafeDiscardStringContext (baseNameOf path)) path
+    ) cfg.external
+  );
 
-  duplicates = lib.intersectLists customNames (lib.attrNames external);
+  duplicates = lib.intersectLists (lib.attrNames cfg.custom) (lib.attrNames external);
   missing = lib.filter (path: !builtins.pathExists "${path}/SKILL.md") cfg.external;
-  allSkills = custom // external;
+  allSkills = cfg.custom // external;
 in
 {
   options.skills = {
+    custom = lib.mkOption {
+      type = lib.types.attrsOf lib.types.str;
+      default = { };
+      description = "Skill name mapped to its directory, relative to `dotfiles.root`.";
+    };
+
     external = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       default = [ ];
@@ -34,7 +41,7 @@ in
     assertions = [
       {
         assertion = duplicates == [ ];
-        message = "skills defined both in dotfiles/skills and skills.external: ${toString duplicates}";
+        message = "skills defined both in skills.custom and skills.external: ${toString duplicates}";
       }
       {
         assertion = missing == [ ];
@@ -43,7 +50,9 @@ in
     ];
 
     dotfiles.links = lib.mkMerge (
-      map (target: lib.mapAttrs' (name: source: lib.nameValuePair "${target}/${name}" source) allSkills) cfg.targets
+      map (
+        target: lib.mapAttrs' (name: source: lib.nameValuePair "${target}/${name}" source) allSkills
+      ) cfg.targets
     );
   };
 }
