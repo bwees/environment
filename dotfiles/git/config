@@ -31,6 +31,14 @@
 [submodule]
 	recurse = true
 
+[url "https://github.com/"]
+	insteadOf = "git@github.com:"
+	insteadOf = "ssh://git@github.com/"
+
+[url "https://gitlab.futo.org/"]
+	insteadOf = "git@gitlab.futo.org:"
+	insteadOf = "ssh://git@gitlab.futo.org/"
+
 [user]
 	email = "brandonwees@gmail.com"
 	name = "bwees"
