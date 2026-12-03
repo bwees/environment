@@ -182,6 +182,13 @@
 	<string>purple</string>
 	<key>keepAwakeMouseJiggleIntervalMinutes</key>
 	<integer>5</integer>
+	<key>keepAwakeSessionEnd</key>
+	<dict>
+		<key>end</key>
+		<real>817707069.56105804</real>
+		<key>minutes</key>
+		<integer>480</integer>
+	</dict>
 	<key>keepAwakeSwitchUsesUntil</key>
 	<false/>
 	<key>launchAtLoginWanted</key>
