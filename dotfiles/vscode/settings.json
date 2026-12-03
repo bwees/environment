@@ -173,4 +173,5 @@
   "[cpp]": {
     "editor.defaultFormatter": "ms-vscode.cpptools",
   },
+  "go.toolsManagement.autoUpdate": true,
 }
