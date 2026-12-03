@@ -13,6 +13,10 @@
   },
   "worktreesDirectory": "~/Developer/worktrees",
   "defaultAutoPull": true,
+  "defaultModelSelection": {
+    "instanceId": "claudeAgent",
+    "model": "claude-opus-5-5"
+  },
   "projectSettingsFolded": true,
   "enableAgentDeviceAccess": true,
   "enableDeviceSupport": true,
@@ -27,6 +31,8 @@
   ],
   "idleCompaction": "onReturn",
   "linkedEnvironmentsEnabled": true,
+  "defaultThreadEnvMode": "local",
+  "addProjectBaseDirectory": "~/Developer",
   "branchNamingMode": "semantic",
   "removeAgentCreditsOnMerge": true,
   "sourceControlWritingStyle": {
