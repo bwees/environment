@@ -52,6 +52,7 @@
       "bwees/tap/zulu"
       "bwees/tap/kiri"
       "futo-org/tap/futo-backups"
+      "opencode"
 
       "firecontrol"
 
