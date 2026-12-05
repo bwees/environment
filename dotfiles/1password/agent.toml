@@ -3,3 +3,6 @@ vault = "Private"
 
 [[ssh-keys]]
 vault = "Developer"
+
+[[ssh-keys]]
+vault = "FUTO"
