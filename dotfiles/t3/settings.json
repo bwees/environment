@@ -3,6 +3,10 @@
     {
       "provider": "claudeAgent",
       "model": "claude-opus-5-5"
+    },
+    {
+      "provider": "opencode",
+      "model": "opencode/deepseek-v4.1-flash-free"
     }
   ],
   "storageCleanup": {
@@ -42,6 +46,11 @@
   "providerInstances": {
     "codex": {
       "driver": "codex",
+      "enabled": true
+    },
+    "opencode": {
+      "driver": "opencode",
+      "displayName": "OpenCode",
       "enabled": true
     }
   }

@@ -37,8 +37,8 @@ let
     while IFS=$'\t' read -r target source; do
       mkdir -p "$(dirname "$target")"
       if [ -e "$target" ] && [ ! -L "$target" ]; then
-        echo "backing up $target"
-        mv "$target" "$target.backup"
+        echo "removing conflicting $target"
+        rm -rf "$target"
       fi
       ln -sfn "$source" "$target"
     done < ${manifest}

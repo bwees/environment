@@ -52,7 +52,6 @@
       "bwees/tap/zulu"
       "bwees/tap/kiri"
       "futo-org/tap/futo-backups"
-      "opencode"
 
       "firecontrol"
 
@@ -88,6 +87,7 @@
       "mas"
       "cocoapods"
       "mise"
+      "opencode"
 
       "tailmux" # need to run sudo brew services start tailmux
 

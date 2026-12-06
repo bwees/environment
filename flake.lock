@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "agent-skills": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796515356,
+        "narHash": "sha256-C9HGqnx4RGBfiS7jkpEYmpdsgJVHDgwfXwpZGPpW8js=",
+        "ref": "refs/heads/main",
+        "rev": "e8eb2180c7ff98698076159ed38a6c7db713c31a",
+        "revCount": 2,
+        "type": "git",
+        "url": "https://github.com/bwees/skills-flake"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://github.com/bwees/skills-flake"
+      }
+    },
     "brew-src": {
       "flake": false,
       "locked": {
@@ -140,6 +160,7 @@
     },
     "root": {
       "inputs": {
+        "agent-skills": "agent-skills",
         "config-merges": "config-merges",
         "darwin-custom-icons": "darwin-custom-icons",
         "darwin-login-items": "darwin-login-items",
