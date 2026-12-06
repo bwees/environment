@@ -7,17 +7,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1796515356,
-        "narHash": "sha256-C9HGqnx4RGBfiS7jkpEYmpdsgJVHDgwfXwpZGPpW8js=",
-        "ref": "refs/heads/main",
-        "rev": "e8eb2180c7ff98698076159ed38a6c7db713c31a",
-        "revCount": 2,
-        "type": "git",
-        "url": "https://github.com/bwees/skills-flake"
+        "lastModified": 1796526523,
+        "narHash": "sha256-8nwbp4LMFKCzv8BWqkAqsAB/RQfVimIMFXdVI1bxA7k=",
+        "owner": "bwees",
+        "repo": "skills-flake",
+        "rev": "e935290654865a3f6e6dce6d80730eb61d01799f",
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "https://github.com/bwees/skills-flake"
+        "owner": "bwees",
+        "repo": "skills-flake",
+        "type": "github"
       }
     },
     "brew-src": {

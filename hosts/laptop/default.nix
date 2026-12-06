@@ -6,6 +6,7 @@
   ];
 
   apps = {
+    agents.enable = true;
     aldente.enable = true;
     claude.enable = true;
     futoBackups.enable = true;
@@ -16,7 +17,6 @@
     mise.enable = true;
     notion.enable = true;
     onePassword.enable = true;
-    skills.enable = true;
     spotify.enable = true;
     ssh.enable = true;
     starship.enable = true;

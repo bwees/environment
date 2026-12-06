@@ -1,15 +1,23 @@
 { config, inputs, lib, ... }:
-{
-  options.apps.skills.enable = lib.mkEnableOption "agent skills";
 
-  config = lib.mkIf config.apps.skills.enable {
-    programs.agent-skills = {
+{
+  options.apps.agents.enable = lib.mkEnableOption "coding agent instructions and skills";
+
+  config = lib.mkIf config.apps.agents.enable {
+    programs.agents = {
       enable = true;
 
-      inputs = {
+      providers = {
+        claude.enable = true;
+        codex.enable = true;
+        opencode.enable = true;
+      };
+
+      instructions = "${config.dotfiles.root}/agents/AGENTS.md";
+
+      skills.inputs = {
         mine = {
-          path = ./.;
-          link = "${config.dotfiles.root}/skills";
+          path = "${config.dotfiles.root}/skills";
           flatten = true;
         };
         matt = {

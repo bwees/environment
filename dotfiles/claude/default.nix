@@ -5,7 +5,6 @@
 
   config = lib.mkIf config.apps.claude.enable {
     dotfiles.links = {
-      ".claude/CLAUDE.md" = "claude/CLAUDE.md";
       ".claude/settings.json" = "claude/settings.json";
     };
   };
