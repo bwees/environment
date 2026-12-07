@@ -27,8 +27,8 @@
       url = "github:vercel-labs/skills";
       flake = false;
     };
-    agent-skills = {
-      url = "github:bwees/skills-flake";
+    agents-flake = {
+      url = "github:bwees/agents-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

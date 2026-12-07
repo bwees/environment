@@ -1,22 +1,22 @@
 {
   "nodes": {
-    "agent-skills": {
+    "agents-flake": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1796526523,
-        "narHash": "sha256-8nwbp4LMFKCzv8BWqkAqsAB/RQfVimIMFXdVI1bxA7k=",
+        "lastModified": 1796611711,
+        "narHash": "sha256-75aPtNl79I8kKWdJSyk9U2LxQxAvA21WJFGeozgRmF4=",
         "owner": "bwees",
-        "repo": "skills-flake",
-        "rev": "e935290654865a3f6e6dce6d80730eb61d01799f",
+        "repo": "agents-flake",
+        "rev": "4e981ec444dc685bb85af399f2cdcd16b6e9a6cf",
         "type": "github"
       },
       "original": {
         "owner": "bwees",
-        "repo": "skills-flake",
+        "repo": "agents-flake",
         "type": "github"
       }
     },
@@ -160,7 +160,7 @@
     },
     "root": {
       "inputs": {
-        "agent-skills": "agent-skills",
+        "agents-flake": "agents-flake",
         "config-merges": "config-merges",
         "darwin-custom-icons": "darwin-custom-icons",
         "darwin-login-items": "darwin-login-items",

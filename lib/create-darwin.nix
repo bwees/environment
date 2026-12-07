@@ -24,7 +24,7 @@
         inputs.config-merges.darwinModules.default
         ../modules
         ../dotfiles
-        inputs.agent-skills.darwinModules.default
+        inputs.agents-flake.darwinModules.default
         customConf
       ];
     };
