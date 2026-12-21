@@ -1,12 +1,12 @@
 {
   "favorites": [
     {
-      "provider": "claudeAgent",
-      "model": "claude-opus-5-5"
-    },
-    {
       "provider": "opencode",
       "model": "opencode/deepseek-v4.1-flash-free"
+    },
+    {
+      "provider": "claudeAgent",
+      "model": "claude-opus-5-6"
     }
   ],
   "storageCleanup": {
@@ -20,7 +20,13 @@
   "defaultAutoPull": true,
   "defaultModelSelection": {
     "instanceId": "claudeAgent",
-    "model": "claude-opus-5-5"
+    "model": "claude-opus-5-6",
+    "options": [
+      {
+        "id": "effort",
+        "value": "high"
+      }
+    ]
   },
   "projectSettingsFolded": true,
   "providerDisplayNamesMigrated": true,
@@ -36,8 +42,8 @@
       "target": "bwees@bwees-fedora"
     }
   ],
+  "simlockDeviceHostsEnabled": true,
   "idleCompaction": "onReturn",
-  "linkedEnvironmentsEnabled": true,
   "defaultThreadEnvMode": "local",
   "addProjectBaseDirectory": "~/Developer",
   "branchNamingMode": "semantic",
@@ -72,5 +78,18 @@
   },
   "offeredSourceControlProviders": {
     "github": true
+  },
+  "mcpServers": {
+    "vectorcraft": {
+      "enabled": true,
+      "transport": {
+        "type": "stdio",
+        "command": "/Applications/VectorCraft.app/Contents/MacOS/vectorcraft-cli",
+        "args": [
+          "mcp"
+        ],
+        "env": []
+      }
+    }
   }
 }
