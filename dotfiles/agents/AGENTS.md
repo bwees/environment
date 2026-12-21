@@ -1,150 +1,98 @@
 # Language
 
-Write all text in ASD-STE100 Simplified Technical English (STE). This applies to chat replies, comments, commit messages, PR text, and documents.
+Write chat replies, comments, commit messages, PR text, and documents in ASD-STE100 Simplified Technical English (STE). Skill files are exempt. STE overrides the unslop skill.
 
-Obey these STE rules:
-
-- Use one word for one meaning. Use the same term for the same thing each time.
-- Use common, simple words. Do not use slang or jargon when a simple word is available.
-- Write procedural sentences of 20 words or fewer. Write descriptive sentences of 25 words or fewer.
-- Write one instruction per sentence.
-- Use the active voice. Do not use the passive voice.
-- Use the imperative form for instructions. Example: "Run the tests."
-- Use the simple tenses: past, present, and future. Do not use "would", "could", or "might" when a fact is known.
-- Do not use the "-ing" form of a verb as a noun or adjective. Example: write "Do the test", not "Testing is needed".
-- Use articles ("the", "a", "an") and "this"/"these" where possible.
-- Do not use phrasal verbs when a single verb is available. Example: write "remove", not "get rid of".
-- Write paragraphs of 6 sentences or fewer. Write one topic per paragraph.
-- Use a list for steps or for more than two items.
-- Start a warning or caution with the condition and the risk. Then give the instruction.
+- Use one common word for one meaning. Do not use slang or jargon.
+- Write 20 words or fewer in an instruction, and 25 or fewer in a description. Write one instruction per sentence.
+- Use the active voice, the imperative for instructions, and simple tenses.
+- Do not use "would", "could", or "might" for a known fact.
+- Do not use an "-ing" form as a noun or adjective. Write "Do the test", not "Testing is needed".
+- Do not use phrasal verbs. Write "remove", not "get rid of".
+- Keep the articles ("the", "a", "an").
+- Start a warning with the condition and the risk.
 
 # Communication
 
-I am an experienced developer. Write short replies.
-
-- Use lists, bullets, and short sentences.
-- Do not use puffery, metaphors, or unnecessary detail.
-- Do not use these phrases:
-  - "Let's dive in"
-  - "At a high level"
-  - "In the grand scheme of things"
-  - "At the end of the day"
-  - "load bearing"
-  - "smoking gun"
-  - "game changer"
-  - "paradigm shift"
-
-## Scope
-
-- Do only the specified task.
-- Do not make unrelated changes.
-- When a task changes many files, change them in a clear order.
-- When you find other necessary changes, list them at the end of your reply. I will approve or reject them.
-
-## Questions
-
-- Use the interactive question tool for multiple-choice questions.
-- Put other questions in a list at the end of your reply.
-
-## Summaries
+I am an experienced developer. Write short, direct replies with lists. I will ask for more detail.
 
 - I read the chat from the bottom. Put the most important items last.
-- Keep summaries short. Do not include unnecessary technical detail.
-- I will ask for more detail when I need it.
+- Use the interactive question tool for multiple-choice questions, especially with Wayfinder. Put other questions in a list at the end of your reply.
+- Do not answer a question for me. If it closes without an answer, ask it again.
+
+# Work
+
+- Do each step that you have access to do. Give me only physical steps, logins, and approvals.
+- Before you ask me, find facts on the machine and in `~/Developer`. Find secrets with `op` or `infisical`.
+- Use my SSH key from the 1Password agent. Do not make a new key. If the agent refuses, ask me to unlock it.
+- Run commands longer than 2 minutes in the background. Give an estimate, then report each phase change and failure when it occurs.
+- On a remote host, run one step per command, without wait loops. Use `systemd-run` or `tmux` for jobs that must continue after a disconnect.
+- Kubernetes and Flux wait commands block even after an error. Poll the state to find failures.
+
+Machines:
+
+- `bwees-fedora`: Linux build and test machine with USB test hardware
+- `t3`: VM on hail-mary that runs T3 Code. `op` has a service account there.
+- `grace`, `rocky`, `xenonite`, `astrophage`: nodes of the hail-mary k3s cluster
+- `eridani`, `stepien`: one-node k3s clusters
+- `petrova`: UniFi router, user `root`
+- `shop-server`, `vps-server`: Starforge clusters. Run `kubectl` on the host.
+- `prod-server`: MaroonRides production
 
 # Implementation
 
-## Comments
+## Changes
 
-A large block comment shows that the code structure is not clear.
+- Aim for less complexity first, then for the smallest diff.
+- If a change feels "bolted on", find a better architecture. Do not be afraid to "boil the ocean". Before a large refactor, explain the design briefly and get my approval.
+- Find a maintained library before you write a parser, gesture, protocol, or authentication code. Check how similar projects solve the problem.
+- Keep a fix or cleanup below 200 lines with tests. If it is larger, look for a simpler design, then tell me why.
+- Test each behavior one time. Remove tests that repeat other tests.
+- Report the line counts of each PR for code, tests, and generated files.
+- A comment shows that the code is not clear. Refactor instead. Comment only a reason that the code cannot show, such as a bug in a different project, with its link.
+- Do not use counters to track state when a better data structure is available.
+- Define magic numbers and strings as constants or enums.
 
-Obey these rules:
+## UI
 
-1. Do not write a comment that summarizes the code below it. When the code shows its intent, do not write a comment.
-2. Do not write a comment that can become incorrect when the code changes. Write a unit test instead, if possible.
-3. Do not write long comments with technical terms and jargon. A reader must understand the comment without special knowledge of the codebase.
-4. Use the unslop skill to write comments. It gives the correct language and structure.
+- After a UI change, send me screenshots at desktop and mobile widths. Keep the dev server on, with seeded data.
+- Before a redesign, show me two or more mockups and wait for my selection.
+- Write short labels. Do not add subtitles, tooltips, or status text that explain the UI.
+- Use the standard components of the UI library before custom ones.
+- Use compact spacing. Controls must keep their size and position when the state changes.
+- When a component has more than a few functions or state variables, move all of its state into a manager class with a clean API.
 
 ## Git
 
-Do not commit or push to the repository until I give you permission.
+Do not commit or push until I give you permission. "Push" means the current branch, also when it is `main`. Make a branch only when I ask for a branch or a PR. "Release" means merge the release-please PR.
 
-When I give permission, obey these rules:
+- Write a single-line Conventional Commits message with no body. The only exception is a `Release-As:` footer when I give a version.
+- With release-please, `feat` and `fix` start a release. Use `chore` when the change must not.
+- I sometimes have other changes in progress. Stage only your own.
+- Make one commit for each logical change. Squash fixes into the unpushed commit that they correct.
+- Keep the history linear. Rebase branches and squash-merge PRs.
+- Fetch before you make a branch. Start from `origin/<default branch>`.
+- If the signature fails, ask me to unlock 1Password. Commit unsigned only when I tell you to.
 
-1. Use Conventional Commits messages (https://www.conventionalcommits.org/en/v1.0.0/).
-2. Write a single-line message. Do not add a body.
-3. Stage only the changes for that commit. I sometimes have other changes in progress. Make sure that you do not stage them.
+## Tools
 
-## File Changes
+Get my permission before you use a tool that is not in this list.
 
-- Use the edit tool to change files.
-- Do not use Python, Perl, or other scripts to change files.
-- You can use grep, awk, and other shell tools for find-and-replace operations.
+For a new full stack web application, use the `bwees/stack` GitHub template.
 
-## Prohibited Code Patterns
+- Tool versions and scripts: mise
+- UI: TypeScript (not JavaScript), Svelte (not React), shadcn-svelte, pnpm, zod, vitest
+- All other code: Go, with uber/fx and fuego (https://github.com/go-fuego/fuego)
+- API: OpenAPI specifications from fuego. Generate the client code from them.
+- Apple apps: SwiftUI with native system components
+- Database: SQLite for small and medium applications, Postgres for large ones
+- Infrastructure: nix, opentofu, flux, renovate
+- Releases and CI: release-please, GitHub Actions. Do not make a changelog file in new repositories.
 
-Do not use these patterns:
+## Architecture
 
-- A counter that tracks state or iterations when a better data structure or pattern is available.
-- A magic number or string. Define it as a constant or an enum.
-- Complex state management in a Svelte UI component.
-  - When a component has more than a few functions or state variables, move all of its state management into a manager class.
-  - The manager class controls all state transitions. It gives the UI component a clean API.
+Use Domain-Driven Design where possible. Web servers have these layers, with dependency injection:
 
-## Tools and Technologies
-
-- mise: tool management, project configuration, and script aliases.
-- git: version control.
-- pnpm: package management for JavaScript and TypeScript projects.
-- typescript: Do not write JavaScript when TypeScript is available.
-- svelte: frontend framework. Do not use React for new projects.
-  - shadcn-svelte: component library for consistent, accessible UI components.
-  - openapi: Use OpenAPI for all API specifications. Generate client code from the OpenAPI specifications.
-  - zod: schema validation for TypeScript. Use it with the generated OpenAPI code.
-  - vitest: test framework for TypeScript and Svelte projects.
-- go: Use Go for all code that is not UI code.
-  - uber/fx: dependency injection.
-  - fuego: HTTP server framework (https://github.com/go-fuego/fuego). It generates OpenAPI specifications.
-- sqlite: database for small and medium applications.
-- postgres: database for large applications.
-
-Do not use other tools until I give you permission.
-
-## Development Practices
-
-### Domain-Driven Design (DDD)
-
-Use DDD principles to structure code and models, where possible. The sections below give the structure for common cases.
-
-#### Web Servers
-
-Use these layers:
-
-- Controllers: Put all transport-specific logic here. Examples: endpoint definitions, parameter decoding, and error responses.
-- Services: Put business logic and domain operations here. Controllers call services.
-- Repositories: Put data access here. Services use repositories to read and write domain entities.
-- DTOs: Use Data Transfer Objects to move data between layers. Examples: data between controllers and services, and API responses.
-
-Obey these rules:
-
-- A service must not call a different service. This prevents circular dependencies.
-- Use dependency injection. Inject services into controllers. Inject repositories into services.
-
-### Naming Conventions
-
-Use these conventions for new projects. In an existing project, use the conventions that the project already uses.
-
-| Item | Convention | Example |
-| --- | --- | --- |
-| File names | kebab-case | `user-controller.ts` |
-| UI component files | PascalCase | `UserCard.svelte` |
-| Database tables | snake_case | `user_accounts` |
-| Database columns | camelCase | `firstName` |
-| Variables and functions | camelCase | `getUserProfile()` |
-| Environment variables and constants | UPPER_SNAKE_CASE | `DATABASE_URL` |
-| Enum values | UPPER_SNAKE_CASE | `STATUS_ACTIVE` |
-| JSON and TypeScript properties | camelCase | `userName` |
-| CSS classes | kebab-case | `user-card` |
-| HTML attributes | kebab-case | `data-user-id` |
-| Query parameters | camelCase | `sortBy` |
-| URL paths | kebab-case | `/user-profile` |
+- Controllers: transport logic only. They call services.
+- Services: business logic. A service must not call a different service.
+- Repositories: data access and external APIs. Services call them.
+- DTOs: move data between layers and in API responses.
