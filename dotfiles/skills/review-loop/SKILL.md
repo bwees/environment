@@ -1,18 +1,16 @@
 ---
-name: sol-review
-description: Loop a code review through GPT 6.1 Sol. Sol reviews the changes, you verify each finding, fix the real ones, and send it back. Stops when Sol approves or after 3 rounds. Use when the user asks for a Sol review, a second-opinion review loop, or "have sol review this".
+name: review-loop
+description: Loop a code review through a second model. The reviewer reviews the changes, you verify each finding, fix the real ones, and send it back. Stops when the reviewer approves or after 3 rounds. Use when the user asks for a review loop or a second opinion on code changes.
 ---
 
-# Sol review
+# Review loop
 
-Sol (`gpt-6.1-sol` on Codex) reviews. You verify and fix. Sol never edits code.
+The reviewer is a different model, set in `TARGET`. It reviews and never edits code. You verify and fix.
 
 ## Constants
 
 - `MAX_ROUNDS`: 3
-- Provider: `codex`
-- Model: `gpt-6.1-sol`
-- Options: `{ reasoningEffort: "high" }`
+- `TARGET`: `{ providerInstanceId: "codex", model: "gpt-6.3-astra", options: { reasoningEffort: "medium" } }`
 - Approval line: `VERDICT: APPROVED`
 - Rejection line: `VERDICT: CHANGES_REQUESTED`
 
@@ -24,18 +22,18 @@ Use the scope the user named. If they named none:
 - Clean tree on a feature branch → review `git diff <default-branch>...HEAD`.
 - Clean tree on the default branch → ask the user for a ref.
 
-Write down the base ref. Every round reviews from the same base, so Sol sees your fixes on top of the original change.
+Write down the base ref. Every round reviews from the same base, so the reviewer sees your fixes on top of the original change.
 
 ## 2. Send the review
 
-Call `orchestrator_capabilities` once per thread before the first delegate. If `gpt-6.1-sol` is not listed, tell the user and stop. Do not swap models.
+Call `orchestrator_capabilities` once per thread before the first delegate. If the `TARGET` model is not listed, tell the user and stop. Do not swap models.
 
 Call `delegate_task`:
 
-- `target`: `{ providerInstanceId: "codex", model: "gpt-6.1-sol", options: { reasoningEffort: "high" } }`
+- `target`: `TARGET`
 - `role`: `review`
-- `isolation`: `shared`, so Sol sees uncommitted work
-- `title`: `Sol review round <n>`
+- `isolation`: `shared`, so the reviewer sees uncommitted work
+- `title`: `Review round <n>`
 
 Each round is a new `delegate_task`. Never reuse a thread with `t3_thread_send`. Follow the returned `next` to get the result; don't poll.
 
@@ -71,7 +69,7 @@ VERDICT: CHANGES_REQUESTED
 
 ## 3. Verify every finding
 
-Sol can be wrong. Before changing code, check each finding yourself:
+The reviewer can be wrong. Before changing code, check each finding yourself:
 
 - Read the code at the location and its callers.
 - Reproduce it when you can: a failing test, a script, or a trace through the code with the stated trigger.
@@ -90,12 +88,12 @@ Skip nits unless the fix is trivial and inside the change's scope.
 
 Go back to step 2 with the next round number when:
 
-- Sol returned `VERDICT: CHANGES_REQUESTED`, and
+- The reviewer returned `VERDICT: CHANGES_REQUESTED`, and
 - the round number is below `MAX_ROUNDS`.
 
-Send rejected findings back with your evidence, so Sol can concede or argue.
+Send rejected findings back with your evidence, so the reviewer can concede or argue.
 
-Stop when Sol returns `VERDICT: APPROVED`, or after round 3.
+Stop when the reviewer returns `VERDICT: APPROVED`, or after round 3.
 
 ## 6. Report
 
@@ -104,4 +102,4 @@ Keep it short, bullets only:
 - Rounds run and final verdict
 - Fixed: one line per finding, with file:line
 - Rejected: one line per finding, with the reason
-- Still open after round 3: anything Sol still flags that you didn't resolve
+- Still open after round 3: anything the reviewer still flags that you didn't resolve
