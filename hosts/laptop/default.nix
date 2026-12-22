@@ -1,4 +1,4 @@
-{ ... }:
+{ config, ... }:
 {
   imports = [
     ./macos.nix
@@ -6,9 +6,11 @@
   ];
 
   apps = {
-    agents.enable = true;
+    agents = {
+      enable = true;
+      dotfilesRoot = config.dotfiles.root;
+    };
     aldente.enable = true;
-    claude.enable = true;
     futoBackups.enable = true;
     ghostty.enable = true;
     git.enable = true;
