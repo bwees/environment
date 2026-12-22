@@ -49,5 +49,8 @@
     in
     {
       darwinConfigurations.laptop = libx.createDarwin { hostname = "laptop"; };
+
+      # Agent instructions, skills and Claude settings for NixOS hosts. Set `programs.agents.user`.
+      nixosModules.agents = import ./dotfiles/agents/nixos.nix inputs;
     };
 }
