@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796611711,
-        "narHash": "sha256-75aPtNl79I8kKWdJSyk9U2LxQxAvA21WJFGeozgRmF4=",
+        "lastModified": 1797911631,
+        "narHash": "sha256-dND4NxQNvbR78yZM1zcf/105MuwdYbZNLMOpI1WngYY=",
         "owner": "bwees",
         "repo": "agents-flake",
-        "rev": "4e981ec444dc685bb85af399f2cdcd16b6e9a6cf",
+        "rev": "41e51acb7f1d95757b2657ce95dd32c174ac3b02",
         "type": "github"
       },
       "original": {

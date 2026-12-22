@@ -46,11 +46,19 @@
     let
       inherit (self) outputs;
       libx = import ./lib { inherit inputs outputs; };
+      agentsModule = nixpkgs.lib.modules.importApply ./modules/agents.nix { inherit inputs; };
     in
     {
       darwinConfigurations.laptop = libx.createDarwin { hostname = "laptop"; };
 
-      # Agent instructions, skills and Claude settings for NixOS hosts. Set `programs.agents.user`.
-      nixosModules.agents = import ./dotfiles/agents/nixos.nix inputs;
+      darwinModules.agents.imports = [
+        inputs.agents-flake.darwinModules.default
+        agentsModule
+      ];
+
+      nixosModules.agents.imports = [
+        inputs.agents-flake.nixosModules.default
+        agentsModule
+      ];
     };
 }
