@@ -1,0 +1,4 @@
+interface:
+  display_name: "One Shot"
+  short_description: "Complete bounded work alone, then settle the thread"
+  default_prompt: "Use $one-shot to complete this within the bounds given, then settle this thread."
