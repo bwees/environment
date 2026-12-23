@@ -28,16 +28,6 @@ I am an experienced developer. Write short, direct replies with lists. I will as
 - On a remote host, run one step per command, without wait loops. Use `systemd-run` or `tmux` for jobs that must continue after a disconnect.
 - Kubernetes and Flux wait commands block even after an error. Poll the state to find failures.
 
-Machines:
-
-- `bwees-fedora`: Linux build and test machine with USB test hardware
-- `t3`: VM on hail-mary that runs T3 Code. `op` has a service account there.
-- `grace`, `rocky`, `xenonite`, `astrophage`: nodes of the hail-mary k3s cluster
-- `eridani`, `stepien`: one-node k3s clusters
-- `petrova`: UniFi router, user `root`
-- `shop-server`, `vps-server`: Starforge clusters. Run `kubectl` on the host.
-- `prod-server`: MaroonRides production
-
 # Implementation
 
 ## Changes
