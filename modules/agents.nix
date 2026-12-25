@@ -40,6 +40,7 @@ in
           path = inputs.mattpocock-skills;
           subdir = "skills";
           flatten = true;
+          exclude = [ "pr" ];
         };
         golang = {
           path = inputs.samber-golang-skills;
