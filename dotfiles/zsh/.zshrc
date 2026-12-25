@@ -36,6 +36,13 @@ fi
 
 eval "$(/opt/homebrew/bin/mise activate zsh)"
 
+# simlock, with its agent token from 1Password
+simlock() {
+  SIMLOCK_URL="https://bwees-fedora.tail72746.ts.net:4700" \
+  SIMLOCK_TOKEN="${SIMLOCK_TOKEN:-$(op read 'op://Developer/Simlock Agent Token/credential')}" \
+    command simlock "$@"
+}
+
 if [[ -r "$GHOSTTY_RESOURCES_DIR"/shell-integration/zsh/ghostty-integration ]]; then
   source "$GHOSTTY_RESOURCES_DIR"/shell-integration/zsh/ghostty-integration
 fi
