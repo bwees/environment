@@ -34,14 +34,6 @@
   "enableDeviceSupport": true,
   "deviceOnboardingCompleted": true,
   "githubStarPromptDismissed": true,
-  "deviceHosts": [
-    {
-      "kind": "ssh",
-      "id": "77a98070-4f73-4c38-9092-5e1000c53096",
-      "label": "bwees-fedora",
-      "target": "bwees@bwees-fedora"
-    }
-  ],
   "simlockDeviceHostsEnabled": true,
   "idleCompaction": "onReturn",
   "defaultThreadEnvMode": "local",
@@ -66,6 +58,14 @@
     },
     "claudeAgent": {
       "driver": "claudeAgent",
+      "environment": [
+        {
+          "name": "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE",
+          "value": "",
+          "sensitive": true,
+          "valueRedacted": true
+        }
+      ],
       "usageAccess": "allowed"
     }
   },
