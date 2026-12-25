@@ -38,7 +38,7 @@ I am an experienced developer. Write short, direct replies with lists. I will as
 - Keep a fix or cleanup below 200 lines with tests. If it is larger, look for a simpler design, then tell me why.
 - Test each behavior one time. Remove tests that repeat other tests.
 - Report the line counts of each PR for code, tests, and generated files.
-- A comment shows that the code is not clear. Refactor instead. Comment only a reason that the code cannot show, such as a bug in a different project, with its link.
+- Do not use comments. A comment shows that the code is not clear, refactor instead. Comment only a reason that the code cannot show, such as a bug in a different project, with its link.
 - Do not use counters to track state when a better data structure is available.
 - Define magic numbers and strings as constants or enums.
 
