@@ -1,5 +1,10 @@
 { inputs }:
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   cfg = config.apps.agents;
@@ -17,6 +22,8 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    environment.systemPackages = [ inputs.kube-wait.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+
     programs.agents = {
       enable = true;
 
@@ -25,7 +32,10 @@ in
           enable = true;
           settings = "${cfg.dotfilesRoot}/claude/settings.json";
         };
-        codex.enable = true;
+        codex = {
+          enable = true;
+          hooks = "${cfg.dotfilesRoot}/codex/hooks.json";
+        };
         opencode.enable = true;
       };
 

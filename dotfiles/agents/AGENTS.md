@@ -26,7 +26,7 @@ I am an experienced developer. Write short, direct replies with lists. I will as
 - Use my SSH key from the 1Password agent. Do not make a new key. If the agent refuses, ask me to unlock it.
 - Run commands longer than 2 minutes in the background. Give an estimate, then report each phase change and failure when it occurs.
 - On a remote host, run one step per command, without wait loops. Use `systemd-run` or `tmux` for jobs that must continue after a disconnect.
-- Kubernetes and Flux wait commands block even after an error. Poll the state to find failures.
+- To wait for Kubernetes or Flux, use `kube-wait`. Do not write poll loops. After a push, use `kube-wait <ssh-host> -n <namespace> --reconcile ks/<name>`.
 
 # Implementation
 

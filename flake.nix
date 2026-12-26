@@ -27,6 +27,10 @@
       url = "github:vercel-labs/skills";
       flake = false;
     };
+    kube-wait = {
+      url = "github:bwees/kube-wait";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     agents-flake = {
       url = "github:bwees/agents-flake";
       inputs.nixpkgs.follows = "nixpkgs";
