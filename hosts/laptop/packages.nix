@@ -94,6 +94,7 @@
       # xcode/swift devtools
       "xcode-build-server"
       "xcodegen"
+      "libimobiledevice" # tauri uses it for a connected iPad
       "swiftgen"
       "swiftlint"
       "swiftformat"
