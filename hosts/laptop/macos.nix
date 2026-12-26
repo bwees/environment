@@ -67,6 +67,9 @@ in
       "com.apple.WindowManager" = {
         EnableTiledWindowMargins = false;
       };
+      "com.apple.controlcenter" = {
+        RemoteLiveActivitiesEnabled = false;
+      };
       "com.apple.desktopservices" = {
         # Avoid creating .DS_Store files on network or USB volumes
         DSDontWriteNetworkStores = true;
