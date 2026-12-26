@@ -2,6 +2,8 @@
 
 let
   user = config.system.primaryUser;
+  byHostPreferences = "/Users/${user}/Library/Preferences/ByHost";
+  hiddenInMenuBar = 8;
 in
 {
 
@@ -44,9 +46,15 @@ in
   security.pam.services.sudo_local.touchIdAuth = true;
   security.pam.services.sudo_local.watchIdAuth = true;
 
+  system.startup.chime = false;
+
   system.defaults = {
     finder.FXPreferredViewStyle = "Nlsv";
     finder.AppleShowAllExtensions = true;
+    finder.FXRemoveOldTrashItems = true;
+    WindowManager.EnableStandardClickToShowDesktop = false;
+    magicmouse.MouseButtonMode = "TwoButton";
+    NSGlobalDomain.AppleInterfaceStyle = "Dark";
     NSGlobalDomain.NSNavPanelExpandedStateForSaveMode = true;
     NSGlobalDomain.NSNavPanelExpandedStateForSaveMode2 = true;
     NSGlobalDomain.AppleReduceDesktopTinting = true;
@@ -61,6 +69,9 @@ in
     };
 
     CustomUserPreferences = {
+      NSGlobalDomain = {
+        NSGlassTintAmount = 1.0;
+      };
       "com.apple.driver.AppleBluetoothMultitouch.mouse" = {
         MouseButtonMode = "TwoButton";
       };
@@ -69,6 +80,27 @@ in
       };
       "com.apple.controlcenter" = {
         RemoteLiveActivitiesEnabled = false;
+      };
+      "${byHostPreferences}/com.apple.controlcenter" = {
+        Battery = hiddenInMenuBar;
+      };
+      "${byHostPreferences}/com.apple.universalcontrol" = {
+        Disable = true;
+      };
+      "com.apple.loginwindow" = {
+        ClockFontIdentifier = "stencil";
+        TALLogoutSavesState = false;
+      };
+      "com.apple.DiskUtility" = {
+        SidebarShowAllDevices = true;
+      };
+      "com.apple.Spotlight" = {
+        EnabledPreferenceRules = [ "Custom.relatedContents" ]; # lists the disabled items
+      };
+      "com.apple.dt.Xcode" = {
+        IDEWorkspaceSuppressCleanBuildPrompt = true;
+        IDESuppressStopExecutionWarning = true;
+        IDESuppressStopExecutionWarningTarget = "IDESuppressStopExecutionWarningTargetValue_Stop";
       };
       "com.apple.desktopservices" = {
         # Avoid creating .DS_Store files on network or USB volumes
@@ -90,7 +122,7 @@ in
       # keybindings
       # Script to export symbolic hotkey configs from MacOS
       # https://gist.github.com/sawadashota/8e7ce32234e0f07a03e955f22ec4c0f9
-      # Screenshot selected area to file with Cmd+Option+Shift+4
+      # Screenshot selected area to file with Cmd+Ctrl+Shift+4
       "com.apple.symbolichotkeys" = {
         AppleSymbolicHotKeys = {
           "30" = {
@@ -148,6 +180,14 @@ in
       ${pkgs.duti}/bin/duti -s com.orcaslicer.OrcaSlicer stl all
       ${pkgs.duti}/bin/duti -s com.readdle.smartemail-Mac mailto
       ${pkgs.duti}/bin/duti -s com.microsoft.VSCode json all
+      ${pkgs.duti}/bin/duti -s com.orcaslicer.OrcaSlicer 3mf all
+      ${pkgs.duti}/bin/duti -s com.mitchellh.ghostty public.unix-executable all
+      ${pkgs.duti}/bin/duti -s net.imput.helium http
     '
+  '';
+
+  # power.sleep.display sets the same value for battery and AC power
+  system.activationScripts.postActivation.text = ''
+    pmset -b displaysleep 5
   '';
 }
