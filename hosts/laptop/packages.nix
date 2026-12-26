@@ -38,7 +38,7 @@
       "bambu-studio"
       "qgroundcontrol"
       "zulip"
-      "balenaetcher"
+      "etcher"
       "raspberry-pi-imager"
       "kicad"
       "claude-code@latest"
