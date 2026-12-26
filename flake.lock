@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "agent-secrets": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798304108,
+        "narHash": "sha256-z/7qL1cReInyYTwG5D1sBRpqm6O7GDysIoF2p7n3HyM=",
+        "owner": "bwees",
+        "repo": "agent-secrets",
+        "rev": "b79f8da64dcff785963b1314da1da9185cbf9449",
+        "type": "github"
+      },
+      "original": {
+        "owner": "bwees",
+        "repo": "agent-secrets",
+        "type": "github"
+      }
+    },
     "agents-flake": {
       "inputs": {
         "nixpkgs": [
@@ -180,6 +200,7 @@
     },
     "root": {
       "inputs": {
+        "agent-secrets": "agent-secrets",
         "agents-flake": "agents-flake",
         "config-merges": "config-merges",
         "darwin-custom-icons": "darwin-custom-icons",

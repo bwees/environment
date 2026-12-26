@@ -47,12 +47,26 @@
   "providerInstances": {
     "codex": {
       "driver": "codex",
+      "environment": [
+        {
+          "name": "AGENT_SECRETS",
+          "value": "1",
+          "sensitive": false
+        }
+      ],
       "enabled": true,
       "usageAccess": "allowed"
     },
     "opencode": {
       "driver": "opencode",
       "displayName": "OpenCode",
+      "environment": [
+        {
+          "name": "AGENT_SECRETS",
+          "value": "1",
+          "sensitive": false
+        }
+      ],
       "enabled": true,
       "usageAccess": "allowed"
     },
@@ -64,6 +78,11 @@
           "value": "",
           "sensitive": true,
           "valueRedacted": true
+        },
+        {
+          "name": "AGENT_SECRETS",
+          "value": "1",
+          "sensitive": false
         }
       ],
       "usageAccess": "allowed"

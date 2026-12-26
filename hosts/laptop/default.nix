@@ -10,6 +10,7 @@
       enable = true;
       dotfilesRoot = config.dotfiles.root;
     };
+    agentSecrets.enable = true;
     aldente.enable = true;
     futoBackups.enable = true;
     ghostty.enable = true;

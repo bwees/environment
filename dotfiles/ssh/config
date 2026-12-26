@@ -1,3 +1,5 @@
+Include /etc/agent-secrets/ssh_config
+
 Host bwees-fedora
   HostName bwees-fedora
 

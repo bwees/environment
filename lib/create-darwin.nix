@@ -22,6 +22,7 @@
         inputs.darwin-custom-icons.darwinModules.default
         inputs.darwin-login-items.darwinModules.default
         inputs.config-merges.darwinModules.default
+        inputs.agent-secrets.darwinModules.default
         ../modules
         ../dotfiles
         inputs.self.darwinModules.agents

@@ -35,6 +35,10 @@
       url = "github:bwees/agents-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    agent-secrets = {
+      url = "github:bwees/agent-secrets";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
