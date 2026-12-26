@@ -27,9 +27,6 @@ SAVEHIST=10000
 HISTFILE="$HOME/.zsh_history"
 setopt HIST_FCNTL_LOCK HIST_IGNORE_DUPS HIST_IGNORE_SPACE SHARE_HISTORY
 
-# k3d and `kubectl config use-context` write to ~/.kube/config, so it stays first
-export KUBECONFIG="$HOME/.kube/config:$HOME/.kube/clusters.yaml"
-
 if [[ $TERM != "dumb" ]]; then
   eval "$(starship init zsh)"
 fi

@@ -6,35 +6,36 @@
 }:
 
 let
-  # 1Password only accepts desktop-app unlock requests from its own signed
-  # binary, so the nixpkgs build of `op` cannot stand in here.
-  opCli = "/opt/homebrew/bin/op";
+  namespace = "operators";
+  serviceAccount = "agent-kubectl";
+  tokenLifetime = "1h";
 
-  vault = "Homelab";
-
-  kubeOpCred = pkgs.writeShellApplication {
-    name = "kube-op-cred";
-    runtimeInputs = [ pkgs.jq ];
+  kubeSshCred = pkgs.writeShellApplication {
+    name = "kube-ssh-cred";
+    runtimeInputs = [
+      pkgs.jq
+      pkgs.openssh
+    ];
     text = ''
-      ${opCli} item get "$1" --vault ${lib.escapeShellArg vault} --format json | jq -c '
-        (.fields | map({ key: .label, value: .value }) | from_entries) as $f
-        | {
-            apiVersion: "client.authentication.k8s.io/v1",
-            kind: "ExecCredential",
-            status: {
-              clientCertificateData: $f.certificate,
-              clientKeyData: $f.key,
-            },
-          }
-      '
+      ssh -nT -o BatchMode=yes "$1" \
+        kubectl create token ${serviceAccount} -n ${namespace} --duration=${tokenLifetime} -o json |
+        jq -c '{
+          apiVersion: "client.authentication.k8s.io/v1",
+          kind: "ExecCredential",
+          status: (.status | { token, expirationTimestamp }),
+        }'
     '';
   };
 in
 {
-  options.apps.kube.enable = lib.mkEnableOption "kube clusters and 1Password credentials";
+  options.apps.kube.enable = lib.mkEnableOption "kube clusters and tokens over SSH";
 
   config = lib.mkIf config.apps.kube.enable {
-    dotfiles.links.".kube/clusters.yaml" = "kube/clusters.yaml";
-    environment.systemPackages = [ kubeOpCred ];
+    environment = {
+      etc."kube/clusters.yaml".source = ./clusters.yaml;
+      # k3d and `kubectl config use-context` write to ~/.kube/config, so it stays first
+      variables.KUBECONFIG = "$HOME/.kube/config:/etc/kube/clusters.yaml";
+      systemPackages = [ kubeSshCred ];
+    };
   };
 }

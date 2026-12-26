@@ -17,11 +17,6 @@ clusters:
       LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJlRENDQVIyZ0F3SUJBZ0lCQURBS0JnZ3Foa2pPUFFRREFqQWpNU0V3SHdZRFZRUUREQmhyTTNNdGMyVnkKZG1WeUxXTmhRREUzT0RNeU9UQXhOVEl3SGhjTk1qWXdOekExTWpFeU1qTXlXaGNOTXpZd056QXlNakV5TWpNeQpXakFqTVNFd0h3WURWUVFEREJock0zTXRjMlZ5ZG1WeUxXTmhRREUzT0RNeU9UQXhOVEl3V1RBVEJnY3Foa2pPClBRSUJCZ2dxaGtqT1BRTUJCd05DQUFTeFcvekdqRWVkSkJzU0RaQTk3Mk1hTEw5c05CRE10ZE9EK0drU05VZU8KWjJZdnQ1bjN2Sm5xNkxDdkdLYmZWTm5MVm1JK3hTVXl3SjZXcUZVWXp0clVvMEl3UURBT0JnTlZIUThCQWY4RQpCQU1DQXFRd0R3WURWUjBUQVFIL0JBVXdBd0VCL3pBZEJnTlZIUTRFRmdRVWZ6Q1JTSlFBdEJEU1VFNm8vRTJWCnJmOUl4SEV3Q2dZSUtvWkl6ajBFQXdJRFNRQXdSZ0loQU1HcnVvVG5INmVyd0taR0poZUpaeTdqSlNkdVRmMEQKWG9LS0swU2kxOVNOQWlFQSt6TjN6aE5yWU9HemFJVnFxWUhhdloxNWNCeVA1S0MrMjM5d1dXNlVXYzg9Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
     server: https://stepien:6443
   name: stepien
-- cluster:
-    certificate-authority-data: 
-      LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJkekNDQVIyZ0F3SUJBZ0lCQURBS0JnZ3Foa2pPUFFRREFqQWpNU0V3SHdZRFZRUUREQmhyTTNNdGMyVnkKZG1WeUxXTmhRREUzT0RJd05qTTRNell3SGhjTk1qWXdOakl4TVRZME16VTJXaGNOTXpZd05qRTRNVFkwTXpVMgpXakFqTVNFd0h3WURWUVFEREJock0zTXRjMlZ5ZG1WeUxXTmhRREUzT0RJd05qTTRNell3V1RBVEJnY3Foa2pPClBRSUJCZ2dxaGtqT1BRTUJCd05DQUFTUktlaUE0aC9oNFhGUkhPS1psN1FmZ1pOcmJwWXZSWmhFNVNYbHYrOGsKcWRLNWdUUFhPbzVlMkFNT2dWREI0NXpJVldhUGx3cVNYQ3VSQ2VEK2pvUktvMEl3UURBT0JnTlZIUThCQWY4RQpCQU1DQXFRd0R3WURWUjBUQVFIL0JBVXdBd0VCL3pBZEJnTlZIUTRFRmdRVWhQTHUvYjRoKzg1OENDRXkxWHZrCnBFdUhGY013Q2dZSUtvWkl6ajBFQXdJRFNBQXdSUUlnVXVFb3JESW5oSnI5cytvc056RWlibVdXcFpNSHQ0TDkKR1grR2tLVFFXOG9DSVFEN0VzSkJ0ZDNWblIxTkUzVW1aTjhGSmsyamJaTEJtalRPWUhzbkYxNEhJZz09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
-    server: https://tau-ceti:6443
-  name: tau-ceti
 contexts:
 - context:
     cluster: eridani
@@ -35,10 +30,6 @@ contexts:
     cluster: stepien
     user: stepien
   name: stepien
-- context:
-    cluster: tau-ceti
-    user: tau-ceti
-  name: tau-ceti
 kind: Config
 users:
 - name: eridani
@@ -46,34 +37,25 @@ users:
     exec:
       apiVersion: client.authentication.k8s.io/v1
       args:
-      - k8s-eridani
-      command: /run/current-system/sw/bin/kube-op-cred
-      interactiveMode: IfAvailable
+      - eridani
+      command: /run/current-system/sw/bin/kube-ssh-cred
+      interactiveMode: Never
       provideClusterInfo: false
 - name: hail-mary
   user:
     exec:
       apiVersion: client.authentication.k8s.io/v1
       args:
-      - k8s-hail-mary
-      command: /run/current-system/sw/bin/kube-op-cred
-      interactiveMode: IfAvailable
+      - grace
+      command: /run/current-system/sw/bin/kube-ssh-cred
+      interactiveMode: Never
       provideClusterInfo: false
 - name: stepien
   user:
     exec:
       apiVersion: client.authentication.k8s.io/v1
       args:
-      - k8s-stepien
-      command: /run/current-system/sw/bin/kube-op-cred
-      interactiveMode: IfAvailable
-      provideClusterInfo: false
-- name: tau-ceti
-  user:
-    exec:
-      apiVersion: client.authentication.k8s.io/v1
-      args:
-      - k8s-tau-ceti
-      command: /run/current-system/sw/bin/kube-op-cred
-      interactiveMode: IfAvailable
+      - stepien
+      command: /run/current-system/sw/bin/kube-ssh-cred
+      interactiveMode: Never
       provideClusterInfo: false

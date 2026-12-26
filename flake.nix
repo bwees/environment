@@ -68,5 +68,7 @@
         inputs.agents-flake.nixosModules.default
         agentsModule
       ];
+
+      nixosModules.kube = ./dotfiles/kube;
     };
 }
