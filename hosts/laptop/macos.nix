@@ -55,7 +55,7 @@ in
     ".GlobalPreferences"."com.apple.mouse.scaling" = 1.0;
 
     CustomSystemPreferences = {
-      "com.apple.DiskArbitration.diskarbitrationd" = {
+      "/Library/Preferences/SystemConfiguration/com.apple.DiskArbitration.diskarbitrationd" = {
         DADisableEjectNotification = true;
       };
     };
