@@ -32,7 +32,8 @@ in
 
   config = lib.mkIf config.apps.kube.enable {
     environment = {
-      etc."kube/clusters.yaml".source = ./clusters.yaml;
+      # nix-darwin drops the store reference of a plain path, so garbage collection deletes the file: https://github.com/nix-darwin/nix-darwin/blob/4cff07de74b50e64bdd68cd4e722ab5b6b35ee48/modules/system/etc.nix#L38
+      etc."kube/clusters.yaml".source = "${./clusters.yaml}";
       # k3d and `kubectl config use-context` write to ~/.kube/config, so it stays first
       variables.KUBECONFIG = "$HOME/.kube/config:/etc/kube/clusters.yaml";
       systemPackages = [ kubeSshCred ];
