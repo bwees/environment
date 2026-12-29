@@ -27,7 +27,7 @@ Before you draw, open every image in [`examples/`](examples/). The user accepted
 
 ## Color
 
-- Use 1 to 4 colors in total, tile included. Fewer is better.
+- Use 1 to 4 colors in total, tile included. Fewer is better. A fifth color is a rare exception: keep it only when the colors look good together and the simpler version is weaker beside it.
 - Default to one strong neutral (near-black or white) and one accent that pops. Put the accent on the part that carries the idea.
 - Use more hues only when separate parts mean separate things, with one color for each part.
 - Two strong hues that compete look odd, and mid-gray often makes a mark dull.
@@ -53,7 +53,7 @@ When you delegate the drawing, set a high reasoning effort, tell the agent to re
 ## Delivery checks
 
 - The SVG has a square viewBox and only solid fills. A search for `gradient`, `filter`, `opacity`, `stroke` and `<text` finds nothing, or only strokes that you convert to paths.
-- The count of different fills is 4 or less for each color scheme.
+- The count of different fills is 4 or less for each color scheme, or 5 with the reason stated.
 - The outer corners are rounded, and the gaps are equal and still open at 32 px.
 - At 16 px the silhouette reads. If fine detail closes, make a simpler favicon version.
 - Each fill has at least 3:1 contrast on every background that the brief names.
