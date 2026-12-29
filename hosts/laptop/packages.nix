@@ -51,6 +51,7 @@
       "vorssaint"
       "bwees/tap/zulu"
       "bwees/tap/kiri"
+      "bwees/tap/tailmux"
       "futo-org/tap/futo-backups"
 
       "firecontrol"
@@ -74,10 +75,6 @@
         trusted = true;
       }
       {
-        name = "growlyx/tap";
-        trusted = true;
-      }
-      {
         name = "futo-org/tap";
         trusted = true;
       }
@@ -88,8 +85,6 @@
       "cocoapods"
       "mise"
       "opencode"
-
-      "tailmux" # need to run sudo brew services start tailmux
 
       # xcode/swift devtools
       "xcode-build-server"
