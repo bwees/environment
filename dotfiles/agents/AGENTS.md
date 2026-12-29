@@ -71,12 +71,16 @@ For a new full stack web application, use the `bwees/stack` GitHub template.
 
 - Tool versions and scripts: mise
 - UI: TypeScript (not JavaScript), Svelte (not React), shadcn-svelte, pnpm, zod, vitest
-- All other code: Go, with uber/fx and fuego (https://github.com/go-fuego/fuego)
-- API: OpenAPI specifications from fuego. Generate the client code from them.
+- All other code: Go
+- Go web servers: gusset (https://github.com/bwees/gusset)
+- Go command-line tools: cobra
+- API: OpenAPI specifications from gusset. Generate the client code from them, with oazapfts for TypeScript.
 - Apple apps: SwiftUI with native system components
 - Database: SQLite for small and medium applications, Postgres for large ones
+- Go ORM and migrations: ant (https://github.com/skudra-go/ant), which is not `ent`. For SQLite, use the `ncruces/go-sqlite3` driver.
+- Forks that keep my changes on top of upstream: spork (https://github.com/bwees/spork)
 - Infrastructure: nix, opentofu, flux, renovate
-- Releases and CI: release-please, GitHub Actions. Do not make a changelog file in new repositories.
+- Releases and CI: release-please, GoReleaser, GitHub Actions. Keep CI secrets in GitHub Actions secrets, not in Infisical. Do not make a changelog file in new repositories.
 
 ## Architecture
 
