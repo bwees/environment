@@ -34,7 +34,6 @@
   "enableDeviceSupport": true,
   "deviceOnboardingCompleted": true,
   "githubStarPromptDismissed": true,
-  "simlockDeviceHostsEnabled": true,
   "idleCompaction": "onReturn",
   "defaultThreadEnvMode": "local",
   "addProjectBaseDirectory": "~/Developer",
