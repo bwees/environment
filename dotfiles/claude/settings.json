@@ -13,6 +13,12 @@
         "matcher": "Bash",
         "hooks": [{ "type": "command", "command": "if command -v kube-wait >/dev/null; then kube-wait hook; fi" }]
       }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "mcp__t3-code__t3_background_wait",
+        "hooks": [{ "type": "command", "command": "if command -v progress-mcp >/dev/null; then progress-mcp hook; fi" }]
+      }
     ]
   }
 }

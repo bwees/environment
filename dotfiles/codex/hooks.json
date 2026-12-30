@@ -4,6 +4,16 @@
       {
         "matcher": "Bash",
         "hooks": [{ "type": "command", "command": "if command -v kube-wait >/dev/null; then kube-wait hook; fi" }]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [{ "type": "command", "async": true, "command": "if command -v progress-mcp >/dev/null; then progress-mcp hook; fi" }]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [{ "type": "command", "command": "if command -v progress-mcp >/dev/null; then progress-mcp hook; fi" }]
       }
     ]
   }
