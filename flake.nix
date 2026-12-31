@@ -39,6 +39,14 @@
       url = "github:bwees/agent-secrets";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    progress-mcp = {
+      url = "github:bwees/progress-mcp";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    system-manager = {
+      url = "github:numtide/system-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -58,6 +66,17 @@
     in
     {
       darwinConfigurations.laptop = libx.createDarwin { hostname = "laptop"; };
+
+      systemConfigs.t3 = inputs.system-manager.lib.makeSystemConfig {
+        specialArgs = { inherit inputs; };
+        modules = [
+          inputs.agent-secrets.nixosModules.default
+          inputs.progress-mcp.nixosModules.default
+          self.nixosModules.agents
+          self.nixosModules.kube
+          ./hosts/t3
+        ];
+      };
 
       darwinModules.agents.imports = [
         inputs.agents-flake.darwinModules.default
