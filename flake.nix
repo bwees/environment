@@ -67,6 +67,8 @@
     {
       darwinConfigurations.laptop = libx.createDarwin { hostname = "laptop"; };
 
+      packages.x86_64-linux.system-manager = inputs.system-manager.packages.x86_64-linux.default;
+
       systemConfigs.t3 = inputs.system-manager.lib.makeSystemConfig {
         specialArgs = { inherit inputs; };
         modules = [

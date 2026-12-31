@@ -36,8 +36,12 @@ in
     tokenFile = "${tokenDir}/token";
   };
 
-  # SSH sessions keep their forwarded agent, because only user services read this file.
-  environment.etc."environment.d/20-agent-secrets.conf".text = ''
-    SSH_AUTH_SOCK=${socket}
-  '';
+  environment.etc = {
+    # SSH sessions keep their forwarded agent, because only user services read this file.
+    "environment.d/20-agent-secrets.conf".text = ''
+      SSH_AUTH_SOCK=${socket}
+    '';
+    # Ubuntu's agent replaces SSH_AUTH_SOCK when its socket starts.
+    "systemd/user/ssh-agent.socket".source = "/dev/null";
+  };
 }

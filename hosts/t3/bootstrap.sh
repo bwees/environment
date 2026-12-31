@@ -7,6 +7,7 @@ set -euo pipefail
 
 user=bwees
 uid=$(id -u "$user")
+export HOME=/root
 export DEBIAN_FRONTEND=noninteractive
 export NIX_CONFIG="experimental-features = nix-command flakes"
 
@@ -19,7 +20,7 @@ apt-get install -y build-essential git podman python3-venv qemu-guest-agent rsyn
 systemctl start qemu-guest-agent
 
 curl --proto '=https' --tlsv1.2 -fsSL https://nixos.org/nix/install | sh -s -- --daemon --yes
-/nix/var/nix/profiles/default/bin/nix run github:numtide/system-manager -- \
+/nix/var/nix/profiles/default/bin/nix run github:bwees/environment#system-manager -- \
   switch --flake "github:bwees/environment#t3"
 
 as_user "curl -fsSL https://claude.ai/install.sh | bash"
