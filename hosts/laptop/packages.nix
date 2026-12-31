@@ -29,14 +29,9 @@
       "zoom"
       "vlc"
       "utm"
-      "android-studio"
       "zed"
       "sf-symbols"
       "bruno"
-      "teamviewer"
-      "prusaslicer"
-      "bambu-studio"
-      "qgroundcontrol"
       "zulip"
       "etcher"
       "raspberry-pi-imager"
@@ -101,9 +96,6 @@
 
       # work
       "pkgconf"
-
-      # csce 441
-      "glm"
     ];
   };
 
