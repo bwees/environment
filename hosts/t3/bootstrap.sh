@@ -30,6 +30,8 @@ as_user "mise install"
 
 as_user "curl -fsSL https://t3.codes/install.sh | sh"
 loginctl enable-linger "$user"
+# A login during this script starts the manager with the old environment.
+systemctl restart "user@$uid"
 as_user "t3 service install"
 "/home/$user/.local/bin/t3" browser setup --base-dir "/home/$user/.t3"
 as_user "t3 service protect --yes"
