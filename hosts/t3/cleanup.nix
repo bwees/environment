@@ -62,6 +62,8 @@ in
   systemd.services.nightly-cleanup = {
     description = "Delete old caches, images, scratchpads and core dumps";
     startAt = "*-*-* 03:00:00 America/Chicago";
+    # Podman runs newuidmap from the distribution.
+    path = [ "/usr" ];
     # Podman reads its state from the runtime directory of the user.
     environment.XDG_RUNTIME_DIR = "/run/user/1000";
     serviceConfig = {
