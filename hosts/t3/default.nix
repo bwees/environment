@@ -72,6 +72,7 @@ in
       environment = {
         text = ''
           PATH="${lib.concatStringsSep ":" path}"
+          MISE_TRUSTED_CONFIG_PATHS="${home}:/tmp"
         '';
         replaceExisting = true;
       };

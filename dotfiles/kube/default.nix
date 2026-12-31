@@ -12,10 +12,7 @@ let
 
   kubeSshCred = pkgs.writeShellApplication {
     name = "kube-ssh-cred";
-    runtimeInputs = [
-      pkgs.jq
-      pkgs.openssh
-    ];
+    runtimeInputs = [ pkgs.jq ];
     text = ''
       ssh -nT -o BatchMode=yes "$1" \
         kubectl create token ${serviceAccount} -n ${namespace} --duration=${tokenLifetime} -o json |
