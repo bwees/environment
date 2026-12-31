@@ -4,9 +4,6 @@ export PATH="$HOME/.pnpm:$PATH"
 
 export PNPM_HOME="$HOME/.pnpm"
 
-# flutter chrome executable
-export CHROME_EXECUTABLE="/Applications/Chromium.app/Contents/MacOS/Chromium"
-
 # aliases
 alias gro="git rebase origin/HEAD"
 alias gpf="git push --force-with-lease"
