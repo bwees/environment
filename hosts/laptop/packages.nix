@@ -51,7 +51,7 @@
       "vorssaint"
       "bwees/tap/zulu"
       "bwees/tap/kiri"
-      "bwees/tap/tailmux"
+      "growlyx/tap/tailmux-app"
       "futo-org/tap/futo-backups"
 
       "firecontrol"
@@ -72,6 +72,10 @@
     taps = [
       {
         name = "bwees/tap";
+        trusted = true;
+      }
+      {
+        name = "growlyx/tap";
         trusted = true;
       }
       {
