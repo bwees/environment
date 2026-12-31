@@ -41,7 +41,6 @@
       "etcher"
       "raspberry-pi-imager"
       "kicad"
-      "antigravity-cli"
       "claude-code@latest"
       "codex"
       "db-pro"

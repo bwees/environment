@@ -8,9 +8,6 @@
 
 let
   cfg = config.apps.agents;
-
-  # T3 Code names the profile after the hash of the provider instance ID.
-  t3Profile = ".t3/userdata/providers/antigravity/${builtins.hashString "sha256" "antigravity"}";
 in
 {
   options.apps.agents = {
@@ -31,14 +28,6 @@ in
       enable = true;
 
       providers = {
-        antigravity = {
-          enable = true;
-          hooks = "${cfg.dotfilesRoot}/antigravity/hooks.json";
-          hooksTargets = [
-            ".gemini/config/hooks.json"
-            "${t3Profile}/config/hooks.json"
-          ];
-        };
         claude = {
           enable = true;
           settings = "${cfg.dotfilesRoot}/claude/settings.json";

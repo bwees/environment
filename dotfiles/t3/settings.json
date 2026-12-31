@@ -85,19 +85,6 @@
         }
       ],
       "usageAccess": "allowed"
-    },
-    "antigravity": {
-      "driver": "antigravity",
-      "displayName": "Antigravity",
-      "environment": [
-        {
-          "name": "AGENT_SECRETS",
-          "value": "1",
-          "sensitive": false
-        }
-      ],
-      "enabled": true,
-      "usageAccess": "allowed"
     }
   },
   "sourceControlHosts": {
