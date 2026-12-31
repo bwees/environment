@@ -15,6 +15,7 @@ in
         # ssh-keygen signs through the agent when the key is given as a public key.
         signingKey = "key::${signingKey}";
       };
+      credential."https://github.com".helper = "!gh auth git-credential";
       gpg.format = "ssh";
       commit.gpgSign = true;
       tag.gpgSign = true;

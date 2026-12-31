@@ -6,8 +6,10 @@
 }:
 
 let
-  viewPort = 8446;
-  tailscale = lib.getExe config.services.tailscale.package;
+  routes = {
+    "443" = 3773; # T3 Code
+    "8446" = config.services.progress-mcp.viewPort;
+  };
   stub =
     type: default:
     lib.mkOption {
@@ -38,9 +40,21 @@ in
       extraSetFlags = [ "--operator=bwees" ];
     };
 
-    systemd.services.progress-mcp = {
-      after = [ "tailscaled-set.service" ];
-      postStart = "${tailscale} serve --bg --https=${toString viewPort} http://127.0.0.1:${toString config.services.progress-mcp.viewPort}";
+    systemd.services.tailscale-routes = {
+      description = "HTTPS routes to the local services";
+      wantedBy = [ "multi-user.target" ];
+      after = [ "tailscaled-autoconnect.service" ];
+      requires = [ "tailscaled.service" ];
+      path = [ config.services.tailscale.package ];
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+      };
+      script = lib.concatStrings (
+        lib.mapAttrsToList (https: port: ''
+          tailscale serve --bg --https=${https} http://127.0.0.1:${toString port}
+        '') routes
+      );
     };
   };
 }
