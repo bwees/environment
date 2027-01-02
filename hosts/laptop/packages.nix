@@ -45,7 +45,7 @@
       "moonlight"
       "vorssaint"
       "bwees/tap/zulu"
-      "bwees/tap/kiri"
+      "homebrew/cask/kiri"
       "growlyx/tap/tailmux-app"
       "futo-org/tap/futo-backups"
 
