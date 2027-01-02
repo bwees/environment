@@ -3,7 +3,6 @@
 # Editing
 esbenp.prettier-vscode
 usernamehw.errorlens
-https://github.com/bwees/custom-format/releases/download/v0.2.0/custom-formatter-0.2.0.vsix
 
 # Web
 svelte.svelte-vscode

@@ -148,7 +148,6 @@
   "[jsonc]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
   "[json]": { "editor.defaultFormatter": "vscode.json-language-features" },
   "[opentofu]": { "editor.defaultFormatter": "opentofu.vscode-opentofu" },
-  "[terraform]": { "editor.defaultFormatter": "bwees.custom-formatter" },
 
   "json.schemaDownload.trustedDomains": {
     "https://developer.microsoft.com/json-schemas/": true,
